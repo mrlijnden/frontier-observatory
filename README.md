@@ -16,7 +16,7 @@ Designed as a self-contained **Agent Skill** (`SKILL.md`) + zero-dependency stat
 ## Install as an Agent Skill
 
 ```bash
-npx skills add <owner>/frontier-observatory
+npx skills add mrlijnden/frontier-observatory
 ```
 
 Then ask your coding agent (Claude Code, Codex, Antigravity, Cursor):
