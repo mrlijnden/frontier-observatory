@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frontier 2027 · Personal AI Observatory</title>
+  <meta name="description" content="Personal 2027 AI acceleration observatory built from your GitHub, local Git, meeting notes, issue tracker, and coding-agent telemetry.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="cloud.svg">
+  <link rel="preload" href="earth.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="topbar" id="top">
+    <a class="brand" href="#orbit">
+      <img src="cloud.svg" alt="">
+      <span id="brandName">Frontier</span>
+      <em class="micro tag-badge" id="badgeLabel">OBSERVATORY // 2027</em>
+    </a>
+    <nav aria-label="Observatory sections">
+      <a href="#orbit" data-sec="orbit" class="active">Orbit</a>
+      <a href="#inflection" data-sec="inflection">Inflection</a>
+      <a href="#gravity" data-sec="gravity">Gravity</a>
+      <a href="#granola" data-sec="granola">Signals</a>
+      <a href="#simulator" data-sec="simulator">Simulator</a>
+      <a href="#protocol" data-sec="protocol">Protocol</a>
+    </nav>
+    <div class="utilities">
+      <span class="time micro"><i></i><span id="cityCode">UTC</span> <time id="clock">--:--:--</time></span>
+      <button class="square" id="sound" aria-label="Toggle ambient synth" aria-pressed="false" title="Ambient Telemetry Synth"></button>
+    </div>
+  </header>
+
+  <section class="hero" id="orbit">
+    <div class="hero-grid">
+      <div class="intro">
+        <div class="micro eyebrow"><b></b> <span id="heroEyebrow">PERSONAL AI OBSERVATORY</span></div>
+        <h1>Frontier<br>2027<span>.</span></h1>
+        <p class="lede" id="heroLede"></p>
+        <div class="hero-actions">
+          <a class="cta" href="#inflection">Explore your telemetry <svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+          <a class="ghost-btn" href="#simulator"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>Time Displacement Sim</a>
+          <a class="source-pill micro" id="heroEssayLink" href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">Elad Gil · Dec 17 ↗</a>
+        </div>
+      </div>
+
+      <div class="space" id="space">
+        <div class="hud-ring" aria-hidden="true"></div>
+        <img src="earth.webp" class="earth" alt="Digital globe visualization">
+        <canvas id="orbitCanvas"></canvas>
+        <div id="orbitNodes"></div>
+        <div class="viewtools">
+          <button id="pauseOrbit" class="square" aria-label="Pause orbital simulation" title="Pause / Play"></button>
+          <button id="expandOrbit" class="square" aria-label="Expand orbital view" aria-pressed="false" title="Expand Globe">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-strip" id="telemetryStrip"></div>
+  </section>
+
+  <section class="panel-section" id="inflection">
+    <div class="sec-head">
+      <div>
+        <div class="micro eyebrow"><b></b> 01 / RAMP INTO THE SINGULARITY · GITHUB + LOCAL GIT</div>
+        <h2 id="inflectionTitle">Your personal inflection curve<span>.</span></h2>
+        <p class="sec-desc" id="inflectionDesc"></p>
+      </div>
+      <div class="controls-row">
+        <button class="chip active" data-wave="all">All Contributions</button>
+        <button class="chip" data-wave="stealth" id="stealthChip">Stealth Floor</button>
+        <button class="chip" data-wave="elad">Elad Exponent Overlay</button>
+      </div>
+    </div>
+
+    <div class="viz-grid-2">
+      <div class="card card-wide">
+        <div class="card-top">
+          <span class="micro">36-MONTH CONTRIBUTION TELEMETRY · JAN 2024 – DEC 2026</span>
+          <span class="micro badge-hot" id="waveReadout"></span>
+        </div>
+        <div class="canvas-wrap h340">
+          <canvas id="inflectionCanvas"></canvas>
+          <div class="tooltip" id="inflectionTip" hidden></div>
+        </div>
+        <div class="legend-bar micro">
+          <span><i class="dot hot"></i>Monthly GitHub Contributions</span>
+          <span><i class="dot cyan"></i>Nov 2025 · Opus 4.5 Inflection</span>
+          <span><i class="dot violet"></i><span id="peakLegend"></span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="micro" id="circadianTitle">24-HOUR CIRCADIAN RADAR</span>
+          <span class="micro cyan-txt" id="circadianSub"></span>
+        </div>
+        <div class="canvas-wrap h280">
+          <canvas id="radarClockCanvas"></canvas>
+        </div>
+        <div class="dow-strip" id="dowStrip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-section" id="gravity">
+    <div class="sec-head">
+      <div>
+        <div class="micro eyebrow"><b></b> 02 / EXPONENTIAL VS. LINEAR · REPOSITORY CONSTELLATION</div>
+        <h2>Where your gravitational mass actually goes<span>.</span></h2>
+        <p class="sec-desc">
+          Elad’s sharpest warning: don’t confuse linear effort with exponential vehicles, and <em>give up faster</em> on what doesn’t compound. Explore your live project galaxy—then toggle <strong>Dark Matter</strong> to see what the outside world actually sees.
+        </p>
+      </div>
+      <div class="controls-row">
+        <button class="chip active" data-galaxy="all">All Gravity</button>
+        <button class="chip" data-galaxy="exp">Exponential Core</button>
+        <button class="chip" data-galaxy="drag">Linear &amp; Debris Drag</button>
+        <button class="chip" data-galaxy="dark" id="darkMatterChip">Dark Matter Mode</button>
+      </div>
+    </div>
+
+    <div class="viz-grid-galaxy">
+      <div class="card galaxy-card">
+        <div class="card-top">
+          <span class="micro">INTERACTIVE ORBITAL CONSTELLATION · CLICK OR HOVER ANY BODY</span>
+          <span class="micro" id="galaxyStatus"></span>
+        </div>
+        <div class="canvas-wrap h460">
+          <canvas id="galaxyCanvas"></canvas>
+        </div>
+        <div class="galaxy-inspector" id="galaxyInspector">
+          <div class="inspector-meta micro"><span id="insKind" class="pill-hot">EXPONENTIAL</span> <span id="insMetric"></span></div>
+          <strong id="insName"></strong>
+          <p id="insNote"></p>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-top">
+            <span class="micro">CONTEXT-SWITCHING ENTROPY · ACTIVE DAYS</span>
+            <span class="micro warn-txt" id="splitDaysBadge"></span>
+          </div>
+          <div id="entropyBars" class="entropy-bars"></div>
+          <div class="callout-box">
+            <span class="micro hot-txt" id="brainFreezeTitle"></span>
+            <p id="brainFreezeBody"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="micro">CODING AGENT FLEET &amp; HEAVY SESSIONS</span>
+            <span class="micro" id="fleetSub"></span>
+          </div>
+          <div id="modelFleet" class="fleet-bars"></div>
+          <div id="heavyThreads" class="heavy-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-section" id="granola">
+    <div class="sec-head">
+      <div>
+        <div class="micro eyebrow"><b></b> <span id="granolaEyebrow">03 / MEETINGS &amp; TRACKER SIGNALS</span></div>
+        <h2 id="granolaTitle">Signals from your own archive<span>.</span></h2>
+        <p class="sec-desc" id="granolaDesc"></p>
+      </div>
+    </div>
+
+    <div class="granola-layout">
+      <div class="card">
+        <div class="card-top">
+          <span class="micro">RECURRING THEME SPECTRUM</span>
+          <span class="micro cyan-txt" id="spectrumTopRight"></span>
+        </div>
+        <div id="themeSpectrum" class="theme-spectrum"></div>
+        <div class="callout-box warn-border">
+          <span class="micro warn-txt" id="smokingGunTitle"></span>
+          <p id="smokingGunBody"></p>
+        </div>
+      </div>
+
+      <div class="dossier-grid" id="dossierGrid"></div>
+    </div>
+  </section>
+
+  <section class="panel-section" id="simulator">
+    <div class="sec-head">
+      <div>
+        <div class="micro eyebrow"><b></b> 04 / LADY OF MAZES · TIME DISPLACEMENT SIMULATOR</div>
+        <h2>Simulate your 2027 escape velocity<span>.</span></h2>
+        <p class="sec-desc">
+          Elad’s closing image: humanity is temporally displaced—the 99% live in 2025, the 1% live in today, the 0.0001% live in the future. Start from your <strong>actual baseline</strong> and test what unlocks compounding escape.
+        </p>
+      </div>
+      <div class="controls-row">
+        <button class="chip" id="presetBaseline">Reset to Real Baseline</button>
+        <button class="chip active" id="presetOnePct">Load 1% Protocol</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <div class="card">
+        <div class="sim-kpis">
+          <div>
+            <span class="micro">TEMPORAL OFFSET (VS MARKET)</span>
+            <strong class="sim-big hot" id="simOffset">+16.4 mo</strong>
+          </div>
+          <div>
+            <span class="micro">Q4 2027 OUTPUT MULTIPLIER</span>
+            <strong class="sim-big cyan" id="simMult">8.4×</strong>
+          </div>
+          <div>
+            <span class="micro">1% ESCAPE PROBABILITY</span>
+            <strong class="sim-big" id="simProb">84%</strong>
+          </div>
+        </div>
+        <div class="canvas-wrap h320">
+          <canvas id="simCanvas"></canvas>
+        </div>
+        <div class="legend-bar micro">
+          <span><i class="dot hot"></i>Simulated 1% Compounding Path</span>
+          <span><i class="dot cyan"></i>Your Real Baseline (Hits Manual Ceiling)</span>
+          <span><i class="dot dim"></i>99% Linear Industry Drift</span>
+        </div>
+      </div>
+
+      <div class="card sim-controls">
+        <div class="card-top">
+          <span class="micro">CALIBRATE YOUR 4 REAL LEVERS</span>
+          <span class="micro hot-txt">LIVE MODEL</span>
+        </div>
+
+        <div class="slider-group">
+          <label for="slFocus"><span>Focus Concentration on Primary Bet</span><output id="outFocus"></output></label>
+          <input id="slFocus" type="range" min="15" max="90" step="5" value="75">
+          <small id="noteFocus"></small>
+        </div>
+
+        <div class="slider-group">
+          <label for="slSwarms"><span>Always-On Eval-Gated Swarms</span><output id="outSwarms"></output></label>
+          <input id="slSwarms" type="range" min="0" max="12" step="1" value="5">
+          <small id="noteSwarms"></small>
+        </div>
+
+        <div class="slider-group">
+          <label for="slPublic"><span>Public Frontier Signal Share</span><output id="outPublic"></output></label>
+          <input id="slPublic" type="range" min="1" max="35" step="1" value="18">
+          <small id="notePublic"></small>
+        </div>
+
+        <div class="slider-group">
+          <span class="slider-title">Economic Leverage Engine</span>
+          <div class="seg-group" id="econMode">
+            <button class="seg" data-econ="1">Linear Hours</button>
+            <button class="seg" data-econ="1.6">Fixed Pilots</button>
+            <button class="seg active" data-econ="2.8">Agent PaaS + Equity</button>
+          </div>
+          <small id="noteEcon"></small>
+        </div>
+
+        <div class="callout-box">
+          <span class="micro cyan-txt">SIMULATION DIAGNOSIS</span>
+          <p id="simVerdict"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-section" id="protocol">
+    <div class="sec-head">
+      <div>
+        <div class="micro eyebrow"><b></b> 05 / 90-DAY OPERATING PROTOCOL · SAVED LOCALLY</div>
+        <h2>Six levers to lock into the 1%<span>.</span></h2>
+        <p class="sec-desc">
+          Check off concrete actions grounded in your real repos, notes, and tracker. Watch your <strong>6-Axis 1% Readiness Hexagon</strong> expand in real time as you close each gap.
+        </p>
+      </div>
+      <div class="controls-row">
+        <button class="chip active" data-phase="all">All 18 Actions</button>
+        <button class="chip" data-phase="0">Week 1 · Cut &amp; Ignite</button>
+        <button class="chip" data-phase="1">Weeks 2–6 · Automate</button>
+        <button class="chip" data-phase="2">Weeks 7–13 · Scale &amp; Proof</button>
+      </div>
+    </div>
+
+    <div class="protocol-layout">
+      <div class="card radar-card">
+        <div class="card-top">
+          <span class="micro">6-AXIS 1% READINESS HEXAGON</span>
+          <span class="micro hot-txt" id="radarScore">36 / 100</span>
+        </div>
+        <div class="canvas-wrap h320">
+          <canvas id="hexCanvas"></canvas>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta micro"><span id="protocolTotal">0 of 18 actions complete</span><span id="saveState">Saved in browser</span></div>
+          <div class="bar"><div id="protocolBar"></div></div>
+        </div>
+        <div class="footer-links micro">
+          <a id="secondaryLink" href="https://wolkie.app" target="_blank" rel="noopener">Deploy on Wolkie ↗</a>
+          <a id="footerEssayLink" href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener">Elad Gil Essay ↗</a>
+        </div>
+      </div>
+
+      <div class="pillar-cards" id="pillarCards"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="micro" id="footerLeft"></div>
+    <div class="micro" id="footerRight"></div>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-top">
+      <span id="modalTag" class="micro"></span>
+      <button id="modalClose" class="square" aria-label="Close modal">
+        <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
